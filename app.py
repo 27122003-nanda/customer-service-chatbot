@@ -1,35 +1,32 @@
 import streamlit as st
-import json
-import random
 import numpy as np
+import json
 import pickle
-from tensorflow.keras.models import load_model
+import nltk
 from nltk.stem import WordNetLemmatizer
+from tensorflow.keras.models import load_model
 
-# -----------------------------
-# LOAD MODEL + DATA
-# -----------------------------
+# 🔹 Download NLTK data (required for Streamlit Cloud)
+nltk.download("punkt")
+nltk.download("wordnet")
+nltk.download("omw-1.4")
 
 lemmatizer = WordNetLemmatizer()
 
-# Load your trained model
+# 🔹 Load trained model and data
 model = load_model("chatbot_model.h5")
-
-# Load pickle files
 words = pickle.load(open("words.pkl", "rb"))
 classes = pickle.load(open("classes.pkl", "rb"))
 
-# Load intents
-with open("intents.json", "r", encoding="utf-8") as file:
-    intents = json.load(file)
+with open("intents.json", "r", encoding="utf-8") as f:
+    intents = json.load(f)
 
 
-# -----------------------------
-# FUNCTIONS
-# -----------------------------
-
+# -----------------------------------------
+# CLEANING & BAG OF WORDS
+# -----------------------------------------
 def clean_sentence(sentence):
-    sentence_words = sentence.split()
+    sentence_words = nltk.word_tokenize(sentence)
     sentence_words = [lemmatizer.lemmatize(word.lower()) for word in sentence_words]
     return sentence_words
 
@@ -45,6 +42,9 @@ def create_bow(sentence):
     return np.array(bag)
 
 
+# -----------------------------------------
+# PREDICTION
+# -----------------------------------------
 def predict_class(sentence):
     bow = create_bow(sentence)
     res = model.predict(np.array([bow]))[0]
@@ -56,26 +56,26 @@ def predict_class(sentence):
 def get_response(tag):
     for intent in intents["intents"]:
         if intent["tag"] == tag:
-            return random.choice(intent["responses"])
-    return "Sorry, I didn’t understand that."
+            return np.random.choice(intent["responses"])
+    return "Sorry, I couldn't understand that."
 
 
-# -----------------------------
+# -----------------------------------------
 # STREAMLIT UI
-# -----------------------------
-
-st.set_page_config(page_title="Customer Service Chatbot")
-
+# -----------------------------------------
 st.title("🤖 Customer Service Chatbot")
 st.write("Ask me anything related to orders, delivery, refunds, payments, etc.")
 
-# Chat history
-if "history" not in st.session_state:
-    st.session_state.history = []
+# Store conversation
+if "messages" not in st.session_state:
+    st.session_state.messages = []
 
 user_input = st.text_input("Type your message:")
 
 if user_input:
+    # Display user message
+    st.session_state.messages.append(("You", user_input))
+
     tag, confidence = predict_class(user_input)
 
     if confidence < 0.50:
@@ -83,13 +83,12 @@ if user_input:
     else:
         bot_reply = get_response(tag)
 
-    # save chat
-    st.session_state.history.append(("You", user_input))
-    st.session_state.history.append(("Chatbot", bot_reply))
+    # Store bot message
+    st.session_state.messages.append(("Chatbot", bot_reply))
 
-# display chat history
-for sender, msg in st.session_state.history:
+# Display conversation
+for sender, msg in st.session_state.messages:
     if sender == "You":
-        st.markdown(f"🧑 *You:* {msg}")
+        st.markdown(f"🙂 *You:* {msg}")
     else:
         st.markdown(f"🤖 *Chatbot:* {msg}")
