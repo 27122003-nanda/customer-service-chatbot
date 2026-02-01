@@ -1,0 +1,88 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["hi", "hello", "hey", "good morning", "good evening"],
+      "responses": [
+        "Hello! 😊 How can I assist you today?",
+        "Hi there! How may I help you?",
+        "Hey! What can I do for you?"
+      ]
+    },
+
+    {
+      "tag": "goodbye",
+      "patterns": ["bye", "see you", "goodbye", "exit"],
+      "responses": [
+        "Goodbye! Have a wonderful day 😊",
+        "See you soon! Take care!",
+        "Bye! Come back anytime 😊"
+      ]
+    },
+
+    {
+      "tag": "thanks",
+      "patterns": ["thank you", "thanks", "thanks a lot", "thankyou"],
+      "responses": [
+        "You're welcome! 😊",
+        "Happy to help!",
+        "Anytime 😊"
+      ]
+    },
+
+    {
+      "tag": "order_status",
+      "patterns": ["what is my order status", "track my order", "where is my order", "order update"],
+      "responses": [
+        "Your order is currently being processed. You will receive an update shortly 😊",
+        "Your order is on its way! 🚚",
+        "We are preparing your order for dispatch."
+      ]
+    },
+
+    {
+      "tag": "refund",
+      "patterns": ["i want a refund", "refund process", "give my money back", "how to cancel order"],
+      "responses": [
+        "Refunds are processed within 3-5 business days after we receive your returned item.",
+        "Sure! You can request a refund through the 'My Orders' section in your app 😊"
+      ]
+    },
+
+    {
+      "tag": "delivery",
+      "patterns": ["delivery charge", "delivery fee", "shipping cost", "is delivery free"],
+      "responses": [
+        "Delivery is free for orders above ₹499. Below that, a small fee of ₹40 applies 😊",
+        "Yes! Delivery is free for selected items 🚚"
+      ]
+    },
+
+    {
+      "tag": "payment_methods",
+      "patterns": ["payment methods", "how to pay", "payment options"],
+      "responses": [
+        "We support UPI, credit/debit cards, net banking, and wallets 😊",
+        "You can pay using UPI, cards, wallets, or COD."
+      ]
+    },
+
+    {
+      "tag": "about_ai",
+      "patterns": ["what is ai", "explain ai", "meaning of ai", "what is artificial intelligence"],
+      "responses": [
+        "AI (Artificial Intelligence) is technology that allows machines to learn and make decisions like humans 😊",
+        "Artificial Intelligence means creating systems that can think, learn, and solve problems."
+      ]
+    },
+
+    {
+      "tag": "unknown",
+      "patterns": ["asdf", "blah", "no idea", "idk", "huh"],
+      "responses": [
+        "I'm not sure I understand 😅 Could you rephrase?",
+        "Sorry, I didn't get that. Can you ask again?"
+      ]
+    }
+  ]
+}
